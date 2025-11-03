@@ -1,0 +1,113 @@
+/* ===== Global Styles ===== */
+body {
+  background-image: url("../images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+.dashboard-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+  width: 400px;
+  text-align: center;
+}
+
+.dashboard-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dashboard-container li {
+  margin: 15px 0;
+}
+
+.dashboard-container a {
+  text-decoration: none;
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.dashboard-container a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Container ===== */
+.login-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 40px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* ===== Title ===== */
+h2 {
+  color: #2E8B57;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+h1 {
+  color: #1e3d59;
+  margin-bottom: 5px;
+  font-size: 30px;
+}
+
+/* ===== Logo ===== */
+.logo {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 10px;
+}
+
+/* ===== Inputs and Buttons ===== */
+input, select {
+  margin: 8px 0;
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background-color: #2E8B57;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #3CB371;
+}
+
+/* ===== Links ===== */
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #2E8B57;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
