@@ -1,9 +1,10 @@
 {
   "ExpandedNodes": [
     "",
+    "\\client",
     "\\server",
+    "\\server\\db",
     "\\server\\routes"
   ],
-  "SelectedNode": "\\server\\server.js",
   "PreviewInSolutionExplorer": false
 }

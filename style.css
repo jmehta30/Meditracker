@@ -1,4 +1,0 @@
-body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; }
-.login-container { border:1px solid #ccc; padding:20px; border-radius:5px; }
-input { margin:5px 0; padding:8px; width:100%; }
-button { padding:8px; width:100%; background-color: #4CAF50; color:white; border:none; }

@@ -3,12 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\jilme\\Documents\\MediTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\server.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\server.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\client\\pharmacist-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:client\\pharmacist-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\client\\patient-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:client\\patient-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\client\\signup.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:client\\signup.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\router.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\router.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\client\\doctor-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:client\\doctor-dashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\routes\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\services.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\services.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\patients.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\routes\\patients.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jilme\\Documents\\MediTracker\\client\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:client\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,37 +50,129 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
+              "Title": "services.js",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\services.js",
+              "RelativeDocumentMoniker": "server\\services.js",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\services.js",
+              "RelativeToolTip": "server\\services.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-17T01:42:21.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "doctor-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\doctor-dashboard.html",
+              "RelativeDocumentMoniker": "client\\doctor-dashboard.html",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\doctor-dashboard.html",
+              "RelativeToolTip": "client\\doctor-dashboard.html",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAgwDgAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-17T01:21:05.087Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "router.js",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\router.js",
+              "RelativeDocumentMoniker": "server\\router.js",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\router.js",
+              "RelativeToolTip": "server\\router.js",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAAwLUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-17T01:19:45.652Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "app.js",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\app.js",
+              "RelativeDocumentMoniker": "server\\app.js",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\app.js",
+              "RelativeToolTip": "server\\app.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-17T01:19:37.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "auth.js",
               "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\auth.js",
               "RelativeDocumentMoniker": "server\\routes\\auth.js",
               "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\auth.js",
               "RelativeToolTip": "server\\routes\\auth.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2025-10-28T22:12:46.335Z",
+              "WhenOpened": "2025-11-16T16:21:07.507Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "signup.html",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\signup.html",
+              "RelativeDocumentMoniker": "client\\signup.html",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\signup.html",
+              "RelativeToolTip": "client\\signup.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-16T15:58:19.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "patient-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\patient-dashboard.html",
+              "RelativeDocumentMoniker": "client\\patient-dashboard.html",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\patient-dashboard.html",
+              "RelativeToolTip": "client\\patient-dashboard.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-16T15:58:17.29Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "server.js",
-              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\server.js",
-              "RelativeDocumentMoniker": "server\\server.js",
-              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\server.js",
-              "RelativeToolTip": "server\\server.js",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAQwIMAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2025-10-28T22:10:59.362Z",
+              "Title": "pharmacist-dashboard.html",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\pharmacist-dashboard.html",
+              "RelativeDocumentMoniker": "client\\pharmacist-dashboard.html",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\pharmacist-dashboard.html",
+              "RelativeToolTip": "client\\pharmacist-dashboard.html",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAswMAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-16T15:58:18.272Z",
               "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "patients.js",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\patients.js",
+              "RelativeDocumentMoniker": "server\\routes\\patients.js",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\server\\routes\\patients.js",
+              "RelativeToolTip": "server\\routes\\patients.js",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-11-17T01:48:24.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "login.html",
+              "DocumentMoniker": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\login.html",
+              "RelativeDocumentMoniker": "client\\login.html",
+              "ToolTip": "C:\\Users\\jilme\\Documents\\MediTracker\\client\\login.html",
+              "RelativeToolTip": "client\\login.html",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-11-16T15:58:16.352Z"
             }
           ]
         }

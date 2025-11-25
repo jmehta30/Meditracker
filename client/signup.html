@@ -1,33 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MediTracker Signup</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTracker Signup</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="login-container">
-    <img src="images/meditracker-logo.png" alt="MediTracker Logo" class="logo">
-    <h1>MediTracker</h1>
-    <h2>Signup</h2>
+    <div class="login-container">
+        <img src="images/meditracker-logo.png" alt="MediTracker Logo" class="logo">
+        <h1>MediTracker</h1>
+        <h2>Signup</h2>
 
-    <form action="/auth/signup" method="POST">
-      <input type="text" name="fullname" placeholder="Full Name" required>
-      <input type="text" name="username" placeholder="Username" required>
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="text" name="phone" placeholder="Phone Number" required>
-      <input type="password" name="password" placeholder="Password" required>
-      <select name="role" required>
-        <option value="">-- Select Role --</option>
-        <option value="doctor">Doctor</option>
-        <option value="patient">Patient</option>
-        <option value="pharmacist">Pharmacist</option>
-      </select>
-      <button type="submit">Signup</button>
-    </form>
+        <form id="signupForm">
+            <input type="text" name="fullname" placeholder="Full Name" required>
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="password" name="password" placeholder="Password" required>
 
-    <p>Already have an account? <a href="/login">Login here</a></p>
-  </div>
+            <select name="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="doctor">Doctor</option>
+                <option value="patient">Patient</option>
+                <option value="pharmacist">Pharmacist</option>
+            </select>
+
+            <button type="submit">Signup</button>
+
+            <p id="errorMessage" style="color:red; margin-top:10px;"></p>
+            <p id="successMessage" style="color:green; margin-top:10px;"></p>
+        </form>
+
+        <p>Already have an account? <a href="/login">Login here</a></p>
+    </div>
+
+   <script>
+        const form = document.getElementById("signupForm");
+        const errorMessage = document.getElementById("errorMessage");
+        const successMessage = document.getElementById("successMessage");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Clear previous messages
+            errorMessage.textContent = "";
+            successMessage.textContent = "";
+
+            // Read form data
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch("/auth/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json().catch(() => null);
+
+                if (response.ok) {
+                    successMessage.textContent = result.message || "Signup successful!";
+
+                    // Redirect to login after delay
+                    setTimeout(() => {
+                        window.location.href = result.redirect || "/login";
+                    }, 1500);
+
+                    form.reset();
+                } else {
+                    errorMessage.textContent =
+                        result?.error || "Signup failed. Please try again.";
+                }
+            } catch (err) {
+                console.error(err);
+                errorMessage.textContent = "Something went wrong. Please try again.";
+            }
+        });
+    </script>
 </body>
 </html>

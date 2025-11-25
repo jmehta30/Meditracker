@@ -1,20 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmacist Dashboard</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacist Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .dashboard-container {
+            width: 95%; /* almost full screen */
+            max-width: 2500px; /* very wide for big screens */
+            margin: 20px auto;
+            padding: 30px 40px; /* more padding */
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+            ul li a {
+                text-decoration: none;
+                color: #007bff;
+                font-weight: bold;
+            }
+
+        #prescriptions {
+            margin-top: 30px;
+            overflow-x: visible; /* no scroll */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* distribute columns evenly */
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            text-align: left;
+            word-break: break-word;
+            font-size: 16px; /* slightly larger text */
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .loading {
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .search-container {
+            margin-top: 25px;
+        }
+
+            .search-container input {
+                padding: 10px;
+                width: 300px; /* bigger input box */
+                margin-right: 12px;
+                font-size: 16px;
+            }
+
+            .search-container button {
+                padding: 10px 16px;
+                font-size: 16px;
+                cursor: pointer;
+                background-color: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 4px;
+            }
+
+                .search-container button:hover {
+                    background-color: #0056b3;
+                }
+    </style>
+
 </head>
 <body>
-  <div class="dashboard-container">
-    <h1>Pharmacist Dashboard</h1>
-    <p>Welcome, [Pharmacist Name]</p>
-    <ul>
-      <li><a href="#">View Prescriptions</a></li>
-      <li><a href="#">Set Refill Reminders</a></li>
-      <li><a href="/logout">Logout</a></li>
-    </ul>
-  </div>
+    <div class="dashboard-container">
+        <h1>Pharmacist Dashboard</h1>
+        <p>Welcome, [Pharmacist Name]</p>
+        <ul>
+            <li><a href="#prescriptions">View Prescriptions</a></li>
+            <li><a href="#">Set Refill Reminders</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+
+        <!-- Search by patient username -->
+        <div class="search-container">
+            <h2>Search Prescriptions by Patient</h2>
+            <input type="text" id="patientUsername" placeholder="Enter patient username" />
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- Prescription Table -->
+        <div id="prescriptions">
+            <h2>Prescriptions</h2>
+            <p class="loading">Enter a patient username and click search</p>
+            <table id="prescriptionTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Medication</th>
+                        <th>Dosage</th>
+                        <th>Frequency</th>
+                        <th>Start Date</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const searchBtn = document.getElementById("searchBtn");
+        const usernameInput = document.getElementById("patientUsername");
+
+        async function loadPrescriptions(username) {
+            const tbody = document.querySelector("#prescriptionTable tbody");
+            const loading = document.querySelector(".loading");
+            loading.style.display = 'block';
+            tbody.innerHTML = '';
+
+            try {
+                const response = await fetch(`/api/prescriptions?username=${encodeURIComponent(username)}`);
+                if (!response.ok) throw new Error("Failed to fetch prescriptions");
+                const data = await response.json();
+                loading.style.display = 'none';
+
+                if (data.length === 0) {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td colspan="7" style="text-align:center;">No prescriptions found for "${username}"</td>`;
+                    tbody.appendChild(row);
+                } else {
+                    data.forEach(p => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                  <td>${p.PrescriptionID}</td>
+                  <td>${p.PatientName}</td>
+                  <td>${p.DoctorName}</td>
+                  <td>${p.MedicationName}</td>
+                  <td>${p.Dosage}</td>
+                  <td>${p.Frequency}</td>
+                  <td>${p.StartDate}</td>
+                `;
+                        tbody.appendChild(row);
+                    });
+                }
+            } catch (err) {
+                console.error("Error fetching prescriptions:", err);
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:red;">Error loading prescriptions</td></tr>`;
+                loading.style.display = 'none';
+            }
+        }
+
+        searchBtn.addEventListener("click", () => {
+            const username = usernameInput.value.trim();
+            if (username) {
+                loadPrescriptions(username);
+            } else {
+                alert("Please enter a patient username");
+            }
+        });
+    </script>
 </body>
 </html>

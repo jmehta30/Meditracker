@@ -1,20 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doctor Dashboard</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Basic styling for patient cards and dashboard layout */
+    .dashboard-container { max-width: 800px; margin: auto; padding: 20px; font-family: Arial, sans-serif; }
+    ul { list-style: none; padding: 0; margin-bottom: 20px; }
+    li { display: inline; margin-right: 15px; }
+    a { cursor: pointer; color: blue; text-decoration: underline; }
+    .patient-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    form input { display: block; margin-bottom: 10px; padding: 8px; width: 100%; }
+    form button { padding: 10px 20px; cursor: pointer; }
+    #prescriptionMessage { margin-top: 10px; }
+  </style>
 </head>
 <body>
   <div class="dashboard-container">
     <h1>Doctor Dashboard</h1>
-    <p>Welcome, Dr. [Username]</p>
+    <p id="welcomeText">Welcome, Doctor</p>
+
     <ul>
-      <li><a href="#">View Patient Profiles</a></li>
-      <li><a href="#">Add Prescription</a></li>
+      <li><a id="showPrescriptionFormBtn">Add Prescription</a></li>
+      <li><a id="showPatientsBtn">View Patient Profiles</a></li>
       <li><a href="/logout">Logout</a></li>
     </ul>
+
+    <hr>
+
+    <!-- Prescription Form -->
+    <div id="prescriptionFormContainer" style="display:none;">
+      <h2>Create Prescription</h2>
+      <form id="prescriptionForm">
+          <input type="number" name="patientID" placeholder="Patient ID" required>
+          <input type="text" name="medication" placeholder="Medication Name" required>
+          <input type="text" name="dosage" placeholder="Dosage" required>
+          <input type="text" name="frequency" placeholder="Frequency" required>
+          <input type="date" name="startDate" required>
+
+          <!-- Pharmacy Selection -->
+          <select name="pharmacy" required>
+              <option value="">Select Pharmacy</option>
+              <option value="CVS - East Brunswick">CVS - East Brunswick</option>
+              <option value="CVS - Lincroft">CVS - Lincroft</option>
+              <option value="CVS - Milltown">CVS - Milltown</option>
+              <option value="CVS - South Brunswick">CVS - South Brunswick</option>
+
+              <option value="Walgreens - East Brunswick">Walgreens - East Brunswick</option>
+              <option value="Walgreens - Lincroft">Walgreens - Lincroft</option>
+              <option value="Walgreens - Milltown">Walgreens - Milltown</option>
+              <option value="Walgreens - South Brunswick">Walgreens - South Brunswick</option>
+          </select>
+
+   
+          <button type="submit">Save Prescription</button>
+      </form>
+      <p id="prescriptionMessage"></p>
+    </div>
+
+    <!-- Patient List -->
+    <div id="patientListContainer" style="display:none;">
+      <h2>Patient Profiles</h2>
+      <div id="patientList"></div>
+    </div>
   </div>
+
+  <script>
+    // ==== Elements ====
+    const showPrescriptionFormBtn = document.getElementById("showPrescriptionFormBtn");
+    const showPatientsBtn = document.getElementById("showPatientsBtn");
+    const prescriptionFormContainer = document.getElementById("prescriptionFormContainer");
+    const patientListContainer = document.getElementById("patientListContainer");
+    const patientList = document.getElementById("patientList");
+    const prescriptionForm = document.getElementById("prescriptionForm");
+    const prescriptionMessage = document.getElementById("prescriptionMessage");
+
+    // ==== Show Prescription Form ====
+    showPrescriptionFormBtn.addEventListener("click", () => {
+      prescriptionFormContainer.style.display = "block";
+      patientListContainer.style.display = "none";
+    });
+
+    // ==== Show Patient Profiles ====
+    showPatientsBtn.addEventListener("click", async () => {
+      prescriptionFormContainer.style.display = "none";
+      patientListContainer.style.display = "block";
+
+      patientList.innerHTML = "Loading...";
+
+      try {
+        const res = await fetch("/api/patients");
+        if (!res.ok) throw new Error("Failed to fetch patients");
+
+        const data = await res.json();
+
+        if (data.length === 0) {
+          patientList.innerHTML = "<p>No patients found.</p>";
+          return;
+        }
+
+        patientList.innerHTML = data.map(p => `
+          <div class="patient-card">
+            <p><strong>ID:</strong> ${p.PatientID}</p>
+            <p><strong>Name:</strong> ${p.Name}</p>
+            <p><strong>Email:</strong> ${p.Email}</p>
+            <p><strong>Phone:</strong> ${p.Phone}</p>
+          </div>
+        `).join("");
+
+      } catch (err) {
+        patientList.innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+      }
+    });
+
+    // ==== Submit Prescription ====
+    prescriptionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      prescriptionMessage.textContent = "";
+
+      const formData = Object.fromEntries(new FormData(prescriptionForm).entries());
+
+      try {
+        const res = await fetch("/api/prescription", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+          prescriptionMessage.style.color = "green";
+          prescriptionMessage.textContent = "Prescription saved!";
+          prescriptionForm.reset();
+        } else {
+          prescriptionMessage.style.color = "red";
+          prescriptionMessage.textContent = result?.message || "Failed to save prescription";
+        }
+      } catch (err) {
+        prescriptionMessage.style.color = "red";
+        prescriptionMessage.textContent = "Error submitting prescription: " + err.message;
+      }
+    });
+  </script>
 </body>
 </html>

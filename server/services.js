@@ -10,8 +10,8 @@ const db = mysql.createConnection({
 });
 
 db.connect((err) => {
-  if (err) console.error('❌ DB Connection Error:', err);
-  else console.log('✅ DB Connected');
+  if (err) console.error(' DB Connection Error:', err);
+  else console.log(' DB Connected');
 });
 
 // ===== Middleware: Require login and role =====
