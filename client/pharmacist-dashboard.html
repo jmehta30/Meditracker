@@ -102,11 +102,13 @@
 <body>
     <div class="dashboard-container">
         <h1>Pharmacist Dashboard</h1>
-        <p>Welcome, [Pharmacist Name]</p>
+        <p>Welcome</p>
         <ul>
             <li><a href="#prescriptions">View Prescriptions</a></li>
             <li><a href="#">Set Refill Reminders</a></li>
+	    
             <li><a href="/logout">Logout</a></li>
+	    
         </ul>
 
         <!-- Search by patient username -->
@@ -130,6 +132,8 @@
                         <th>Dosage</th>
                         <th>Frequency</th>
                         <th>Start Date</th>
+			<th>Refill Reminder</th>
+
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -167,7 +171,9 @@
                   <td>${p.MedicationName}</td>
                   <td>${p.Dosage}</td>
                   <td>${p.Frequency}</td>
-                  <td>${p.StartDate}</td>
+                  <td>${new Date(p.StartDate).toLocaleDateString()}</td>
+
+		  <td><button class="refill-btn" data-id="${p.id}">Set Reminder</button></td>
                 `;
                         tbody.appendChild(row);
                     });

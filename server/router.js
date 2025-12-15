@@ -1,4 +1,4 @@
-// =======================
+﻿// =======================
 // router.js
 // =======================
 
@@ -22,7 +22,7 @@ router.post("/auth/signup", (req, res) => {
     const { fullname, username, email, phone, password, role } = req.body;
 
     if (!fullname || !username || !email || !phone || !password || !role) {
-        return res.status(400).send("Please fill all fields");
+        return res.status(400).json({ message: "Please fill all fields" });
     }
 
     const userSQL = `
@@ -33,11 +33,11 @@ router.post("/auth/signup", (req, res) => {
     db.execute(userSQL, [fullname, username, email, phone, password, role], (err) => {
         if (err) {
             console.error("Signup DB Error:", err);
-            return res.status(500).send("Username or email already exists");
+            return res.status(500).json({ message: "Username or email already exists" });
         }
 
         console.log("User signed up:", username);
-        return res.redirect("/login");
+        return res.status(200).json({ message: "SUCCESS" });
     });
 });
 
@@ -96,7 +96,7 @@ router.get("/api/patients", requireLogin("doctor"), (req, res) => {
         SELECT id AS PatientID,
                fullname AS Name,
                email AS Email,
-               phone AS Phone
+               phone AS Phonex
         FROM users
         WHERE role = 'patient'
     `;
@@ -151,9 +151,7 @@ router.post("/api/prescription", requireLogin("doctor"), (req, res) => {
             });
         }
     );
-});
-
-// --- FETCH PRESCRIPTIONS BY PATIENT USERNAME ---
+});// --- FETCH PRESCRIPTIONS BY PATIENT USERNAME ---
 router.get("/api/prescriptions", requireLogin("pharmacist"), (req, res) => {
     const { username } = req.query;
     if (!username) return res.status(400).json({ message: "Patient username required" });

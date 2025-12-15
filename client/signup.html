@@ -13,11 +13,11 @@
         <h2>Signup</h2>
 
         <form id="signupForm">
-            <input type="text" name="fullname" placeholder="Full Name" required>
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="text" name="phone" placeholder="Phone Number" required>
-            <input type="password" name="password" placeholder="Password" required>
+            <input type="text" name="fullname" placeholder="Full Name" required autocomplete="name">
+            <input type="text" name="username" placeholder="Username" required autocomplete="username">
+            <input type="email" name="email" placeholder="Email" required autocomplete="email">
+            <input type="text" name="phone" placeholder="Phone Number" required autocomplete="tel">
+            <input type="password" name="password" placeholder="Password" required autocomplete="new-password">
 
             <select name="role" required>
                 <option value="">-- Select Role --</option>
@@ -35,7 +35,7 @@
         <p>Already have an account? <a href="/login">Login here</a></p>
     </div>
 
-   <script>
+    <script>
         const form = document.getElementById("signupForm");
         const errorMessage = document.getElementById("errorMessage");
         const successMessage = document.getElementById("successMessage");
@@ -58,20 +58,21 @@
                     body: JSON.stringify(data)
                 });
 
-                const result = await response.json().catch(() => null);
+                // Parse JSON safely
+                const result = await response.json().catch(() => ({}));
 
-                if (response.ok) {
-                    successMessage.textContent = result.message || "Signup successful!";
+                if (response.ok && result.message === "SUCCESS") {
+                    successMessage.textContent = "Signup successful! Redirecting to login...";
 
-                    // Redirect to login after delay
+                    // Redirect after 1.5 seconds
                     setTimeout(() => {
-                        window.location.href = result.redirect || "/login";
+                        window.location.href = "/login";
                     }, 1500);
 
                     form.reset();
                 } else {
                     errorMessage.textContent =
-                        result?.error || "Signup failed. Please try again.";
+                        result.message || result.error || "Signup failed. Please try again.";
                 }
             } catch (err) {
                 console.error(err);
